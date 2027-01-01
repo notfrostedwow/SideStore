@@ -14,7 +14,12 @@ jobs:
         with:
           submodules: recursive
           fetch-depth: 0
-      - run: brew install ldid xcbeautify
+      - name: Install tools
+        run: |
+          curl -fsSL -o /usr/local/bin/ldid https://github.com/ProcursusTeam/ldid/releases/latest/download/ldid_macosx_x86_64
+          chmod +x /usr/local/bin/ldid
+          which ldid
+          HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_UPGRADE=1 brew install xcbeautify || true
       - name: Setup Xcode
         uses: maxim-lobanov/setup-xcode@v1.7.0
         with:
